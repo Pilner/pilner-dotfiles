@@ -39,7 +39,7 @@ pnpm() { load_nvm; pnpm "$@"; }
 
 # Go
 export GOPATH=~/go
-export PATH=$PATH:$GOPATH/bin
+export PATH="$HOME/.local/bin:$PATH:$GOPATH/bin"
 
 # Aliases
 alias cpdir="pwd | pbcopy"
