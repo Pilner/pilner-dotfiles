@@ -18,6 +18,9 @@ fi
 # nvm (Lazy Loaded)
 export NVM_DIR="$HOME/.nvm"
 
+# Expose the default NVM node version to PATH immediately for Neovim/Mason
+export PATH="$HOME/.nvm/versions/node/$(cat $HOME/.nvm/alias/default 2>/dev/null || echo '')/bin:$PATH"
+
 # 1. Define the load function
 load_nvm() {
   # Remove the placeholder functions

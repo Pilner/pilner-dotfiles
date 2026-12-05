@@ -72,6 +72,14 @@ return {
 				vim.keymap.set("n", "[w", function()
 					vim.diagnostic.goto_prev({ severity = vim.diagnostic.severity.WARN })
 				end, { desc = "Jump to previous warning" }, opts)
+
+				vim.keymap.set("n", "<leader>dc", function()
+					local diags = vim.diagnostic.get(0, { lnum = vim.fn.line(".") - 1 })
+					if #diags > 0 then
+						vim.fn.setreg("+", diags[1].message)
+						vim.notify("Copied: " .. diags[1].message, vim.log.levels.INFO)
+					end
+				end, { buffer = event.buf, desc = "Copy diagnostic message" })
 			end,
 		})
 

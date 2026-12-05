@@ -2,13 +2,16 @@ vim.g.mapleader = " "
 
 local keymap = vim.keymap
 
+-- Save without quiting
+keymap.set("n", "<leader>zz", ":w<cr>")
+
 -- Remove space to move forward
 keymap.set("n", "<Space>", "<NOP>", { noremap = true })
 
 -- Regarding Tabs
 keymap.set("n", "<leader>tn", ":tabnew<cr>")
-keymap.set("n", 'th', ":tabprevious<cr>")
-keymap.set("n", 'tl', ":tabnext<cr>")
+keymap.set("n", "th", ":tabprevious<cr>")
+keymap.set("n", "tl", ":tabnext<cr>")
 keymap.set("n", "<leader>tm", ":tabmove")
 keymap.set("n", "<leader>tc", ":tabclose<cr>")
 keymap.set("n", "<leader>to", ":tabonly<cr>")
@@ -30,10 +33,11 @@ keymap.set("n", "<leader>Y", [["+Y]])
 keymap.set({ "n", "v" }, "<leader>p", [["+p]])
 keymap.set("n", "<leader>P", [["+P]])
 
--- Use alt + hjkl to resize windows
+-- Use alt + (-/=) to resize windows
 keymap.set("n", "<M-->", ":vertical resize -2<CR>", {})
 keymap.set("n", "<M-=>", ":vertical resize +2<CR>", {})
-keymap.set("n", "<leader>zz", ":w<cr>")
+-- Reset window sizes
+keymap.set("n", "<M-0>", "<C-W>=", {})
 
 -- Move up and down in a "wrapped" line (single line)
 keymap.set("n", "j", "gj", { noremap = true })
@@ -80,4 +84,3 @@ keymap.set("n", "<leader>gB", function()
 		end
 	end
 end, { desc = "Native Git Blame Line to PR" })
-

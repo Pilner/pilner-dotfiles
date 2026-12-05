@@ -27,6 +27,9 @@ return {
 
       -- Toggle current line blame
       vim.keymap.set('n', '<leader>tb', gitsigns.toggle_current_line_blame, { desc = "Toggle Git Blame" })
+
+      vim.keymap.set('n', ']h', function() gitsigns.nav_hunk('next') end, { desc = "Next Git Hunk" })
+      vim.keymap.set('n', '[h', function() gitsigns.nav_hunk('prev') end, { desc = "Previous Git Hunk" })
     end,
   },
   config = function(_, opts)
