@@ -15,6 +15,8 @@ return {
         -- Prettier handles all web/frontend files perfectly
         javascript = { "prettier" },
         typescript = { "prettier" },
+        javascriptreact = { "prettier" },
+        typescriptreact = { "prettier" },
         json = { "prettier" },
         markdown = { "prettier" },
       },

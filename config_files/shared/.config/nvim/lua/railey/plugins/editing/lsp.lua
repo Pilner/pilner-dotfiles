@@ -85,30 +85,27 @@ return {
 
 		require("mason").setup()
 
-		-- Tell our LSP servers that we support advanced autocomplete capabilities
-		local capabilities = require("cmp_nvim_lsp").default_capabilities()
+		-- Tell our LSP servers that we support advanced autocomplete capabilities.
+		-- The "*" wildcard applies these defaults to every server config.
+		vim.lsp.config("*", {
+			capabilities = require("cmp_nvim_lsp").default_capabilities(),
+		})
+
+		-- Per-server overrides are merged on top of the wildcard/shipped config.
+		vim.lsp.config("gopls", {
+			settings = {
+				gopls = {
+					gofumpt = true, -- Tells gopls to use gofumpt instead of standard gofmt
+				},
+			},
+		})
 
 		require("mason-lspconfig").setup({
 			ensure_installed = { "gopls" },
 
-			handlers = {
-				function(server_name)
-					require("lspconfig")[server_name].setup({
-						-- Pass the autocomplete capabilities to every server Mason installs
-						capabilities = capabilities,
-					})
-				end,
-				["gopls"] = function()
-					require("lspconfig").gopls.setup({
-						capabilities = capabilities,
-						settings = {
-							gopls = {
-								gofumpt = true, -- Tells gopls to use gofumpt instead of standard gofmt
-							},
-						},
-					})
-				end,
-			},
+			-- Every server installed via Mason is enabled automatically.
+			-- Set to false (or an explicit include/exclude list) to opt out.
+			automatic_enable = true,
 		})
 	end,
 }
