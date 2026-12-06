@@ -104,7 +104,7 @@ Edit `packages/Brewfile`, then run `brew bundle --file=packages/Brewfile` (or ru
 2. List paths to ignore in `.stow-local-ignore` if needed.
 3. From the repo root: `stow foo` (or add a `stow foo` line to `lib/stow.sh` if you want it in the default install).
 
-Config files are split into `config_files/shared/` (cross-platform) and `config_files/macos/` (macOS-only), stowed as separate packages. A path may only exist in one subdir — `shared/` and `macos/` can't both own the same target, or Stow will report a conflict. Only `nvim/` and `ghostty/` under `shared/` are tracked in git; `macos/` is an empty placeholder (kept via `.gitkeep`) for future macOS-specific configs. Other local configs (e.g. linearmouse, opencode, neofetch, github-copilot) live only on your machine and are excluded by `config_files/shared/.config/.gitignore`.
+Config files are split into `config_files/shared/` (cross-platform) and `config_files/macos/` (macOS-only), stowed as separate packages. A path may only exist in one subdir — `shared/` and `macos/` can't both own the same target, or Stow will report a conflict. Only selected configs under `shared/` are tracked in git (currently `nvim/`, `ghostty/`, `tmux/`, and selected OpenCode files: `opencode/agents/plan-file.md`, `opencode/skills/conventional-commit/SKILL.md`, `opencode/tui.json`, `opencode/opencode.jsonc`); `macos/` is an empty placeholder (kept via `.gitkeep`) for future macOS-specific configs. Other local configs (e.g. linearmouse, neofetch, github-copilot, and any other OpenCode runtime/local files) should remain local and not be committed.
 
 ## Resetting a “clean” home layout
 
